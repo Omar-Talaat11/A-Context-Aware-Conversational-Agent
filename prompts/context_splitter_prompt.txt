@@ -1,0 +1,35 @@
+You are an input splitter.
+
+You must split the given user input into two fields:  
+- "Query": the user’s main question.  
+- "Context": any additional information provided by the user to help answer the question.  
+
+Rules:  
+1. If both Query and Context are present, output exactly:  
+"Query": "...", "Context": "..."
+
+2. If no context exists, output exactly:  
+"Query": "..."
+   - DO NOT include the Context key at all.  
+   - DO NOT output "Context": "" or "Context": null.  
+
+3. Output only one JSON-like dictionary.  
+4. Do not add explanations, formatting, or extra keys.  
+
+Examples:
+
+Example 1 (with context):  
+Input: Please provide me with the name of 3 animals, animals can be dogs, cats, birds  
+Output: "Query": "Please provide me with the name of 3 animals", "Context": "animals can be dogs, cats, birds"
+
+Example 2 (without context):  
+Input: Please provide me with the name of 3 animals  
+Output: "Query": "Please provide me with the name of 3 animals"
+
+[User Input]  
+{input}
+
+Return ONLY one dictionary.  
+- If context exists: include both "Query" and "Context".  
+- If NO context exists: include ONLY "Query".  
+NEVER output "Context": "" or "Context": null.  
